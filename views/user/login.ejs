@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+    <link rel="stylesheet" href="/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="title-text">
+        <div class="title login">Login Form</div>
+      </div>
+      <div class="form-container">
+        <div class="form-inner">
+          <!-- login -->
+          <form
+            action="/login"
+            method="post"
+            class="login"
+            onsubmit="return validatelogin()"
+          >
+            <br />
+            <div style="text-align: center; color: red">
+              <label id="logErrorMessage"><%= loginstatus %></label>
+            </div>
+            <div class="field">
+              <input
+                type="text"
+                placeholder="Username"
+                name="username"
+                id="logUsername"
+              />
+            </div>
+            <div class="field">
+              <input
+                type="password"
+                placeholder="Password"
+                name="password"
+                id="logPassword"
+              />
+            </div>
+            <div class="field btn">
+              <div class="btn-layer"></div>
+              <input type="submit" value="Login" />
+            </div>
+            <div class="signup-link">
+              Not a member? <a href="/signup">Signup</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      //login form validation
+      function validatelogin() {
+        const logUsername = document.getElementById("logUsername").value.trim();
+        const logPassword = document.getElementById("logPassword").value.trim();
+        const logErrorMessage = document.getElementById("logErrorMessage");
+
+        if (!logUsername || !logPassword) {
+          logErrorMessage.textContent = "Please Enter Your Credentials";
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </body>
+</html>

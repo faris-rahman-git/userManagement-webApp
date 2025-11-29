@@ -69,13 +69,6 @@ cd your-repo
 npm install
 ```
 
-### 3. Environment Variables
-Create `.env`:
-```
-DB_URL=your_database_url
-SESSION_SECRET=your_secret_key
-```
-
 ### 4. Start
 ```
 npm start
